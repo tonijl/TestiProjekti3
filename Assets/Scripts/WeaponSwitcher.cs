@@ -43,6 +43,11 @@ public class WeaponSwitcher : MonoBehaviour
             SwitchWeapon(4);
         }
 
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            SwitchWeapon(5);
+        }
+
         float scroll = Input.GetAxis("Mouse ScrollWheel");
 
         if(scroll > 0f)

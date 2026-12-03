@@ -146,10 +146,11 @@ public class playerScript : MonoBehaviour
 
 
 
-		AudioManager.Instance.PlaySFX(deathSound, this.gameObject, 1f, 0.9f, 1.1f);
-	
-		
-		EnemyShatterEffect shatter = GetComponent<EnemyShatterEffect>();
+        //AudioManager.Instance.PlaySFX(deathSound, this.gameObject, 1f, 0.9f, 1.1f);
+        AudioManager.Instance.PlaySFX(deathSound, null, 1f, 0.9f, 1.1f);
+
+
+        EnemyShatterEffect shatter = GetComponent<EnemyShatterEffect>();
 		
 		if(shatter != null)
 		{

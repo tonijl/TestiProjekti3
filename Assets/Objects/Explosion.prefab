@@ -109,6 +109,7 @@ MonoBehaviour:
   explosionRadius: 1
   damage: 40
   explosionDuration: 0.5
+  rocketExplosionSound: {fileID: 8300000, guid: c567ed79d1648fc4fadb8df96138e465, type: 3}
   damageableLayer:
     serializedVersion: 2
     m_Bits: 264

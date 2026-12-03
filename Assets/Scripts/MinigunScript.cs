@@ -12,8 +12,9 @@ public class MinigunScript : WeaponBase
 
     public GameObject muzzleFlashPrefab;
 
-
     public AudioClip pistolSound;
+
+    public BulletPool bulletPool;
 
 
     public AudioClip reloadSound;
@@ -257,19 +258,28 @@ public class MinigunScript : WeaponBase
         AudioManager.Instance.PlaySFX(pistolSound, this.gameObject, 1f, 0.9f, 1.1f);
 
 
-        GameObject bullet2 = Instantiate(
-            bulletPrefab,
-            firePoint.position,
-            firePoint.rotation
-        );
+        /*  GameObject bullet2 = Instantiate(
+              bulletPrefab,
+              firePoint.position,
+              firePoint.rotation
+          );
+
+          Vector2 direction = Camera.main.ScreenToWorldPoint(Input.mousePosition) - firePoint.position;
+
+          direction.Normalize();
+
+          direction = Quaternion.Euler(0, 0, randomRotation) * direction;
+
+          Rigidbody2D rb2 = bullet2.GetComponent<Rigidbody2D>();
+          rb2.linearVelocity = direction * bulletSpeed;*/
 
         Vector2 direction = Camera.main.ScreenToWorldPoint(Input.mousePosition) - firePoint.position;
-
         direction.Normalize();
-
         direction = Quaternion.Euler(0, 0, randomRotation) * direction;
 
-        Rigidbody2D rb2 = bullet2.GetComponent<Rigidbody2D>();
+        GameObject bullet = bulletPool.GetBullet(firePoint.position, firePoint.rotation);
+
+        Rigidbody2D rb2 = bullet.GetComponent<Rigidbody2D>();
         rb2.linearVelocity = direction * bulletSpeed;
 
 

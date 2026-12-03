@@ -39,16 +39,23 @@ public class BouncingEnemy : MonoBehaviour
 	void OnCollisionEnter2D(Collision2D collision)
 	{
 		//Reflect the movement direction off the wall
-		
-		if(collision.contactCount > 0)
+
+		if(collision.gameObject.CompareTag("Wall") || collision.gameObject.CompareTag("Player"))
 		{
-			Vector2 normal = collision.GetContact(0).normal;
-			
-			moveDirection = Vector2.Reflect(
-				moveDirection,
-				normal
-			).normalized;
-		}
+
+            if (collision.contactCount > 0)
+            {
+                Vector2 normal = collision.GetContact(0).normal;
+
+                moveDirection = Vector2.Reflect(
+                    moveDirection,
+                    normal
+                ).normalized;
+            }
+        }
+
+
+
 		
 	}
 

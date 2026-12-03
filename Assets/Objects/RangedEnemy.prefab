@@ -280,6 +280,7 @@ MonoBehaviour:
   enemyAudio: {fileID: -3568691024023362561}
   deathSound: {fileID: 8300000, guid: 975973a5bd92dd646b3ec9c08e49c9cf, type: 3}
   hitSound: {fileID: 8300000, guid: 1266c88071580834f8c5c957d53b99b1, type: 3}
+  burnSound: {fileID: 8300000, guid: 1c2ab5f798804ec428564fda0c77bbf6, type: 3}
   hitSoundCooldown: 0.1
 --- !u!114 &8104933587101414998
 MonoBehaviour:
@@ -310,6 +311,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamageFlash
   flashColor: {r: 0.94509804, g: 0.04705882, b: 0.0653976, a: 1}
   flashDuration: 0.1
+  burningColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0.35, b: 0, a: 1}
+  - {r: 1, g: 0.5080315, b: 0.015686274, a: 1}
+  burningSpeed: 10
 --- !u!114 &7620764732108778725
 MonoBehaviour:
   m_ObjectHideFlags: 0

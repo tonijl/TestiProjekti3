@@ -8,9 +8,23 @@ public class EnemyDamageFlash : MonoBehaviour
     public Color flashColor = Color.red;
     public float flashDuration = 0.1f;
 
+    [Header("Burning Effect")]
+    public Color[] burningColors =
+    {
+        Color.red,
+        new Color(1f, 0.15f, 0f), // Orange
+        new Color(1f, 0.35f, 0f), // Orange
+        //Color.yellow
+    };
+
+    public float burningSpeed = 10f;
+
     private SpriteRenderer[] sprites;
     private Color[] originalColors;
     private Coroutine flashCoroutine;
+    private Coroutine burningCoroutine;
+
+    private bool isBurning = false;
 
     void Awake()
     {
@@ -33,34 +47,102 @@ public class EnemyDamageFlash : MonoBehaviour
         flashCoroutine = StartCoroutine(FlashRoutine());
     }
 
-
-IEnumerator FlashRoutine()
-{
-    // Flash red while preserving each sprite's transparency.
-    foreach (SpriteRenderer sprite in sprites)
+    public void SetBurning(bool burning)
     {
-        if (sprite != null)
+        isBurning = burning;
+
+        if (burning)
         {
-            Color color = flashColor;
-            color.a = sprite.color.a;
-            sprite.color = color;
+            if (burningCoroutine == null)
+            {
+                burningCoroutine = StartCoroutine(BurningRoutine());
+            }
+        }
+        else
+        {
+            if (burningCoroutine != null)
+            {
+                StopCoroutine(burningCoroutine);
+                burningCoroutine = null;
+            }
+
+            RestoreOriginalColors();
         }
     }
 
-    yield return new WaitForSeconds(flashDuration);
-
-    // Restore the original RGB color but preserve current alpha.
-    for (int i = 0; i < sprites.Length; i++)
+    IEnumerator BurningRoutine()
     {
-        if (sprites[i] != null)
+        float timer = 0f;
+
+        while (true)
         {
-            Color color = originalColors[i];
-            color.a = sprites[i].color.a;
-            sprites[i].color = color;
+            timer += Time.deltaTime * burningSpeed;
+
+            // Cycle between red, orange and yellow
+            float cycle = Mathf.Repeat(timer, 2f);
+            int colorIndex = Mathf.FloorToInt(cycle);
+            float lerpValue = cycle - colorIndex;
+
+            Color currentColor = Color.Lerp(
+                burningColors[colorIndex],
+                burningColors[(colorIndex + 1) % burningColors.Length],
+                lerpValue
+            );
+
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                if (sprites[i] != null)
+                {
+                    Color color = currentColor;
+                    color.a = sprites[i].color.a;
+                    sprites[i].color = color;
+                }
+            }
+
+            yield return null;
         }
     }
 
-    flashCoroutine = null;
-}
+    IEnumerator FlashRoutine()
+    {
+        foreach (SpriteRenderer sprite in sprites)
+        {
+            if (sprite != null)
+            {
+                Color color = flashColor;
+                color.a = sprite.color.a;
+                sprite.color = color;
+            }
+        }
 
+        yield return new WaitForSeconds(flashDuration);
+
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            if (sprites[i] != null)
+            {
+                Color color = isBurning
+                    ? burningColors[0]
+                    : originalColors[i];
+
+                color.a = sprites[i].color.a;
+                sprites[i].color = color;
+            }
+        }
+
+        flashCoroutine = null;
+    }
+
+    void RestoreOriginalColors()
+    {
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            if (sprites[i] != null)
+            {
+                Color color = originalColors[i];
+                color.a = sprites[i].color.a;
+                sprites[i].color = color;
+            }
+        }
+    }
 }

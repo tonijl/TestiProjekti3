@@ -18,7 +18,9 @@ public class ShotgunScript : WeaponBase
 
     public AudioClip reloadSound;
 
-   // public AudioClip powerUpSound;
+    public BulletPool bulletPool;
+
+    // public AudioClip powerUpSound;
 
 
     public float bulletSpeed = 15f;
@@ -374,21 +376,30 @@ public class ShotgunScript : WeaponBase
                                                     );
 
 
-                    GameObject bullet = Instantiate(
-                        bulletPrefab,
-                        firePoint.position,
-                        Quaternion.identity
-                    //Quaternion.FromToRotation(Vector3.right,direction)
-                    );
+           /* Vector2 direction2= Camera.main.ScreenToWorldPoint(Input.mousePosition) - firePoint.position;
+            direction.Normalize();*/
+
+                GameObject bullet = bulletPool.GetBullet(firePoint.position, firePoint.rotation);
+
+                Rigidbody2D rb2 = bullet.GetComponent<Rigidbody2D>();
+                rb2.linearVelocity = direction* bulletSpeed;
 
 
-                    bullet.GetComponent<Rigidbody2D>().linearVelocity = direction * bulletSpeed;
+
+            /* GameObject bullet = Instantiate(
+                 bulletPrefab,
+                 firePoint.position,
+                 Quaternion.identity
+             );
 
 
-                    Debug.DrawRay(firePoint.position, direction * 5f, Color.red, 2f);
+             bullet.GetComponent<Rigidbody2D>().linearVelocity = direction * bulletSpeed;*/
 
 
-                }
+            //Debug.DrawRay(firePoint.position, direction * 5f, Color.red, 2f);
+
+
+        }
 
 
 

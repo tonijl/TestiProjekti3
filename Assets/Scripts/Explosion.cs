@@ -9,6 +9,8 @@ public class Explosion : MonoBehaviour
     public float damage = 40f;
     public float explosionDuration = 0.5f;
 
+    public AudioClip rocketExplosionSound;
+
     public LayerMask damageableLayer;
 
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -17,6 +19,9 @@ public class Explosion : MonoBehaviour
 
     void Start()
     {
+
+       // AudioManager.Instance.PlaySFX(rocketExplosionSound, this.gameObject, 1f, 0.9f, 1.1f);
+
         Collider2D[] targets = Physics2D.OverlapCircleAll(
             transform.position,
             explosionRadius,

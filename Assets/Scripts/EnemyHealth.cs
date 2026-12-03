@@ -31,9 +31,14 @@ public class EnemyHealth : MonoBehaviour
 
 	public AudioClip deathSound;
 	public AudioClip hitSound;
+	public AudioClip burnSound;
 
 	public float hitSoundCooldown = 0.2f;
 	private float nextHitSoundTime = 0f;
+
+
+	private float burnDamage = 0;
+	private float burnTimer = 0;
 	
 	
 	
@@ -60,8 +65,79 @@ public class EnemyHealth : MonoBehaviour
 		
 		
     }
-	
-	public void TakeDamage(float damage)
+
+    private void FixedUpdate()
+    {
+        if(burnTimer>0)
+		{
+			currentHealth -= burnDamage;
+			burnTimer--;
+
+            if (lightCoroutine != null)
+            {
+                StopCoroutine(lightCoroutine);
+            }
+
+            lightCoroutine = StartCoroutine(FlashLight());
+
+
+           /* if (Time.time >= nextHitSoundTime)
+            {
+
+                AudioManager.Instance.PlaySFX(hitSound, this.gameObject, 1f, 0.9f, 1.1f);
+                nextHitSoundTime = Time.time + hitSoundCooldown;
+
+            }
+
+            currentHealth -= damage;*/
+
+
+            if (healthBar != null)
+            {
+                healthBar.value = currentHealth;
+            }
+
+            if (healthBarObject != null)
+            {
+                healthBarObject.SetActive(currentHealth < maxHealth);
+            }
+
+
+            /*if (damageFlash != null)
+            {
+                damageFlash.FlashRed();
+            }*/
+
+
+
+
+
+			if(damageFlash != null)
+			{
+
+				if (burnTimer == 0)
+				{
+                    damageFlash.SetBurning(false);
+                }
+				else
+				{
+                    damageFlash.SetBurning(true);
+                }
+
+                
+			}
+
+
+            if (currentHealth <= 0)
+            {
+                Die();
+            }
+
+        }
+    }
+
+
+    public void TakeDamage(float damage)
 	{
 
 		if(lightCoroutine != null)
@@ -77,8 +153,19 @@ public class EnemyHealth : MonoBehaviour
 		if(Time.time >= nextHitSoundTime)
 		{
 
-			AudioManager.Instance.PlaySFX(hitSound, this.gameObject, 1f, 0.9f, 1.1f);
-			nextHitSoundTime = Time.time + hitSoundCooldown;
+
+			if(damage > 10)
+			{
+                AudioManager.Instance.PlaySFX(hitSound, this.gameObject, 1f, 0.9f, 1.1f);
+                nextHitSoundTime = Time.time + hitSoundCooldown;
+            }
+			else
+			{
+                AudioManager.Instance.PlaySFX(burnSound, this.gameObject, 1f, 0.9f, 1.1f);
+                nextHitSoundTime = Time.time + hitSoundCooldown;
+            }
+
+
 
 		}
 
@@ -110,6 +197,14 @@ public class EnemyHealth : MonoBehaviour
 			Die();
 		}
 		
+	}
+
+
+	public void ApplyBurn(float burnDamage2, float burnDuration)
+	{
+		burnDamage = burnDamage2;
+		burnTimer = burnDuration;
+
 	}
 
 
@@ -170,13 +265,14 @@ public class EnemyHealth : MonoBehaviour
 	{
 
 
-		//enemyAudio.pitch = Random.Range(0.9f, 1.1f);
-		//AudioSource.PlayClipAtPoint(deathSound, transform.position);
+        //enemyAudio.pitch = Random.Range(0.9f, 1.1f);
+        //AudioSource.PlayClipAtPoint(deathSound, transform.position);
 
-		AudioManager.Instance.PlaySFX(deathSound, this.gameObject, 1f, 0.9f, 1.1f);
-	
-		
-		EnemyShatterEffect shatter = GetComponent<EnemyShatterEffect>();
+        //AudioManager.Instance.PlaySFX(deathSound, this.gameObject, 1f, 0.9f, 1.1f);
+        AudioManager.Instance.PlaySFX(deathSound, null, 1f, 0.9f, 1.1f);
+
+
+        EnemyShatterEffect shatter = GetComponent<EnemyShatterEffect>();
 		
 		if(shatter != null)
 		{
