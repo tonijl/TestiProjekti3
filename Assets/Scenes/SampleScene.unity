@@ -4888,6 +4888,7 @@ MonoBehaviour:
   ChasingEnemyPrefab: {fileID: 3945293513656622464, guid: a90b67b4791726d40a170c092a8c08f1, type: 3}
   BouncingEnemyPrefab: {fileID: 4072214975118867234, guid: 7b73e4da7e4c09f42b489d9e776050e9, type: 3}
   RangedEnemyPrefab: {fileID: 2860397915211018566, guid: 681c6ac1f8c5bfc47bc1c20e8281b6eb, type: 3}
+  BossPrefab: {fileID: 7653918292020315364, guid: e0db7237c8eef694b8bc4b43d7626bfc, type: 3}
   enemyPrefab: {fileID: 1051252782866721660, guid: 5755bb44727e0ec479213edeb4020110, type: 3}
   player: {fileID: 57411851}
   spawnPoints: []
@@ -5132,6 +5133,7 @@ MonoBehaviour:
   enemyAudio: {fileID: 0}
   deathSound: {fileID: 0}
   hitSound: {fileID: 0}
+  burnSound: {fileID: 0}
   hitSoundCooldown: 0.4
 --- !u!1 &1684872473
 GameObject:
@@ -5572,6 +5574,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 362618943}
     - target: {fileID: 733577831386238238, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
+      propertyPath: maxAmmo
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 733577831386238238, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1464536367}
@@ -5579,6 +5585,10 @@ PrefabInstance:
       propertyPath: weaponText
       value: 
       objectReference: {fileID: 1166552583}
+    - target: {fileID: 733577831386238238, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
+      propertyPath: damagePerSecond
+      value: 75
+      objectReference: {fileID: 0}
     - target: {fileID: 866318285078559973, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5635,6 +5645,10 @@ PrefabInstance:
       propertyPath: healthBar
       value: 
       objectReference: {fileID: 904242473}
+    - target: {fileID: 1615622008864505556, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 1615622008864505556, guid: abc88128c670bcd42928ddd70bb654f8, type: 3}
       propertyPath: mainCamera
       value: 

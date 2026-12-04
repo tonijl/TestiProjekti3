@@ -26,7 +26,7 @@ public class MainMenu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(firstButton);
 
-        float master = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        float master = PlayerPrefs.GetFloat("MasterVolume", 0.25f);
         float music = PlayerPrefs.GetFloat("MusicVolume", 1f);
         float sfx = PlayerPrefs.GetFloat("SFXVolume", 1f);
 

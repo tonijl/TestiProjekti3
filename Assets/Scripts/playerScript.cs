@@ -224,7 +224,7 @@ public class playerScript : MonoBehaviour
         if (minigunObject.activeInHierarchy == false)
         {
             chargeLevel = 1f;
-            Debug.Log("Object is active in the scene!");
+           // Debug.Log("Object is active in the scene!");
         }
 
 

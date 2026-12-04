@@ -10,6 +10,9 @@ public class EnemySpawner : MonoBehaviour
 	public GameObject ChasingEnemyPrefab;
 	public GameObject BouncingEnemyPrefab;
 	public GameObject RangedEnemyPrefab;
+
+	public GameObject BossPrefab;
+	private int bossCounter = 0;
 	
 	//[Range(0f, 1f)]
 	//public float bouncingEnemyChance = 0.3f;
@@ -141,7 +144,7 @@ public class EnemySpawner : MonoBehaviour
 		bool validPosition = false;
 		
 
-		Debug.Log("spawning new enemy!");
+		//Debug.Log("spawning new enemy!");
 		
 
 		
@@ -199,19 +202,17 @@ public class EnemySpawner : MonoBehaviour
 		GameObject selectPrefab = null;
 
 
-		Debug.Log("randomEnemy: "+randomEnemy.ToString());
+		//Debug.Log("randomEnemy: "+randomEnemy.ToString());
 
 		int bouncyEnemyCounter = BouncingEnemy.bouncyEnemyAmount;
 
-		//foreach (BouncingEnemy obj in FindObjectsByType<BouncingEnemy>(FindObjectsSortMode.None))
-		//{
-		//	bouncyEnemyCounter++;
-		//}
 
-		Debug.Log("bouncyEnemyCounter: "+bouncyEnemyCounter.ToString());
-
-
-		if(bouncyEnemyCounter<3)
+		if(currentScore == 200 && bossCounter == 0 || currentScore == 800 && bossCounter == 1)
+		{
+			selectPrefab = BossPrefab;
+			bossCounter++;
+		}
+		else if(bouncyEnemyCounter<3)
 		{
 
 			switch(randomEnemy)

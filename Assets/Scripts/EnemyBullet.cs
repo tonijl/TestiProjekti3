@@ -17,21 +17,15 @@ public class EnemyBullet : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    /*private void OnTriggerEnter2D(Collider2D other)
-    {
-    
-    }*/
 
 
 	void OnCollisionEnter2D(Collision2D collision)
 	{
 		
-		//EnemyHealth enemy = collision.gameObject.GetComponent<EnemyHealth>();
         playerScript player = collision.gameObject.GetComponent<playerScript>();
 		
 		if(player != null)
 		{
-			//Debug.Log("Bullet collided with enemy!");
 			player.TakeDamage((int)damage);
 			Destroy(gameObject);
 		}
@@ -46,12 +40,4 @@ public class EnemyBullet : MonoBehaviour
 	}
 
 
-
-
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

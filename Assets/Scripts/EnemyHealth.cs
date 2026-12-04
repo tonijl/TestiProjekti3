@@ -285,7 +285,18 @@ public class EnemyHealth : MonoBehaviour
 		}
 		
 		if(scoreGiven == false){
-			ScoreManager.instance.AddScore(10); //1
+
+
+			if(maxHealth>1000)
+			{
+                ScoreManager.instance.AddScore(200); //1
+            }
+			else
+			{
+                ScoreManager.instance.AddScore(10); //1
+            }
+
+			
 			scoreGiven = true;
 
 

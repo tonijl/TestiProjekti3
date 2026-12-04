@@ -303,7 +303,7 @@ Node GetClosestWalkableNode(Vector2 position)
 	}*/
 	
 	
-void OnDrawGizmos()
+/*void OnDrawGizmos()
 {
     if (grid == null)
     {
@@ -336,7 +336,7 @@ void OnDrawGizmos()
             );
         }
     }
-}
+}*/
 
 	
 	

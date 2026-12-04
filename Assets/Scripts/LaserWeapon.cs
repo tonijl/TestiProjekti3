@@ -27,7 +27,7 @@ public class LaserWeapon : WeaponBase
     [Header("Laser Settings")]
     public Transform laserOrigin;
     public float laserRange = 30f;
-    public float damagePerSecond = 50f;
+    public float damagePerSecond = 75f;
 
     [Header("References")]
     public LayerMask hitLayers;
@@ -66,14 +66,14 @@ public class LaserWeapon : WeaponBase
         }*/
 
         //shotgun
-        currentAmmo = 100;
-        maxAmmo = 100;
+        currentAmmo = 150;
+        maxAmmo = 150;
         //shootDelay = 30f;
         //firerate = 30f;
         laserRange = 30f;
-        damagePerSecond = 50f;
+        damagePerSecond = 75f;
 
-        reloadTime = 100f;
+        reloadTime = 150f;
         if (weaponText != null)
         {
             weaponText.text = "Weapon: Laser";
